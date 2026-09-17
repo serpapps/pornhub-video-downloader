@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for PornHub",
+  "version": "4.0.6",
+  "description": "One-click video downloads from PornHub — fast, private, and full quality.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://www.pornhub.com/*",
+    "https://*.pornhub.com/*",
+    "https://pornhub.com/*",
+    "https://www.pornhubpremium.com/*",
+    "https://*.pornhubpremium.com/*",
+    "https://www.thumbzilla.com/*",
+    "https://*.thumbzilla.com/*",
+    "https://*.phncdn.com/*",
+    "https://*.phprcdn.com/*",
+    "https://*.pornhub.net/*",
+    "https://*.pornhub.org/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pornhub.com/*",
+        "https://*.pornhub.com/*",
+        "https://pornhub.com/*",
+        "https://www.pornhubpremium.com/*",
+        "https://*.pornhubpremium.com/*",
+        "https://www.thumbzilla.com/*",
+        "https://*.thumbzilla.com/*"
+      ],
+      "js": [
+        "serp-bundles/content-1.bundle.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for PornHub",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "styles/download-manager.css",
+        "styles/player-button.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "modules/**/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; child-src 'self';"
+  }
+}
